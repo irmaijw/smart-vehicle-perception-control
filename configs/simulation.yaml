@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+host: localhost
+port: 2000
+timeout: 30.0
+map_name: Town01
+synchronous_mode: true
+fixed_delta_seconds: 0.1
+seed: 42
+vehicle_blueprint: vehicle.audi.tt
+max_ticks: 100
+output_csv: results/phase_1_smoke_test.csv
+output_json: reports/phase_1_validation.json

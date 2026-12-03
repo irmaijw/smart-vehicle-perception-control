@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+acceleration_noise: 2.0
+initial_velocity_std: 5.0
+mahalanobis_squared_gate: 9.21
+maximum_association_distance_m: 5.0
+confirmation_hits: 3
+maximum_missing_s: 0.8

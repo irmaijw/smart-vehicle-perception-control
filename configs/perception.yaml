@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+model_path: weights/yolo11n.pt
+device: cuda:0
+image_size: 640
+batch_size: 1
+confidence: 0.25
+nms_iou: 0.45
+precision: fp32
+classes: [person, bicycle, car, motorcycle, bus, truck]
+thresholds: [0.10, 0.25, 0.40, 0.50, 0.70]
+evaluation_iou: 0.50
+nominal_f1: 0.75
+evaluation_frames_per_scenario: 20
+live_frames: 100
+max_recording_mib: 500
+seed: 42

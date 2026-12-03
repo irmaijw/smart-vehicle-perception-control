@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+minimum_depth_m: 0.1
+color_depth_m: [0, 50]
+depth_edges_m: [0, 5, 10, 20, 50, .inf]
+representative_indices: [0, 49, 99]
+rotation_degrees: [-5, -2, -1, -0.5, 0, 0.5, 1, 2, 5]
+translation_metres: [-0.20, -0.10, -0.05, -0.02, 0, 0.02, 0.05, 0.10, 0.20]
+combined_rotation_deg: [1, -2, 5]
+combined_translation_m: [0.10, -0.20, 0.05]
+seeds: [73, 149, 281]
+train_points: 120
+held_out_points: 180
+expected_frames: 100
+inverse_tolerance: 0.000001
+mount_tolerance_m: 0.0001
+mount_tolerance_deg: 0.001
+noiseless_tolerance_px: 0.1
+nominal_noise_tolerance_px: 2.0
+outlier_tolerance_px: 2.0

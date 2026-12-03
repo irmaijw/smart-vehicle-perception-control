@@ -1,0 +1,117 @@
+{
+  "camera_matrix": [
+    [
+      320.00000000000006,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      320.00000000000006,
+      240.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "width": 640,
+  "height": 480,
+  "horizontal_fov_deg": 90.0,
+  "vertical_fov_deg": 73.73979529168803,
+  "recorded_camera_render_attributes": {
+    "enable_postprocess_effects": "true",
+    "lens_circle_falloff": "5.0",
+    "lens_circle_multiplier": "0.0",
+    "lens_flare_intensity": "0.1",
+    "lens_k": "-1.0",
+    "lens_kcube": "0.0",
+    "lens_x_size": "0.08",
+    "lens_y_size": "0.08"
+  },
+  "T_camera_from_lidar_mount": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -1.5
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.3999999761581421
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_camera_from_lidar_first_world_frame": [
+    [
+      0.9999999999999999,
+      -4.7183160071454085e-23,
+      0.0,
+      -1.4999999999994884
+    ],
+    [
+      -4.7183160071454085e-23,
+      0.9999999999999999,
+      0.0,
+      1.1984224954630918e-06
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.3999999761581421
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_optical_from_right_handed_lidar": [
+    [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      -0.3999999761581421
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      -1.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "mount_baseline_m": 1.5524174634828463,
+  "optical_basis_determinant": -1.0,
+  "lidar_basis_determinant": -1.0,
+  "inverse_identity_max_abs": 2.220446049250313e-16,
+  "max_mount_translation_diff_m": 1.198422495463201e-06,
+  "max_mount_rotation_diff_deg": 0.0
+}

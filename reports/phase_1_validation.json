@@ -1,0 +1,239 @@
+{
+    "captured_at_utc":  "2026-12-02T08:59:02.615125+00:00",
+    "status":  "PASS",
+    "resources":  {
+                      "scope":  "system-wide RAM and GPU framebuffer, CARLA already running",
+                      "nominal_sampling_interval_s":  1.0,
+                      "minimum_available_ram_bytes":  1073741824,
+                      "minimum_free_vram_mib":  256,
+                      "samples":  [
+                                      {
+                                          "stage":  "before_map_change",
+                                          "wall_elapsed_s":  3.3860043000022415,
+                                          "ram_total_bytes":  16334508032,
+                                          "ram_available_bytes":  3592986624,
+                                          "ram_used_bytes":  12741521408,
+                                          "gpu_name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                                          "vram_total_mib":  8151,
+                                          "vram_used_mib":  3204,
+                                          "vram_free_mib":  4696
+                                      },
+                                      {
+                                          "stage":  "after_map_change",
+                                          "wall_elapsed_s":  3.9138324000232387,
+                                          "ram_total_bytes":  16334508032,
+                                          "ram_available_bytes":  3613556736,
+                                          "ram_used_bytes":  12720951296,
+                                          "gpu_name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                                          "vram_total_mib":  8151,
+                                          "vram_used_mib":  3205,
+                                          "vram_free_mib":  4695
+                                      },
+                                      {
+                                          "stage":  "settle",
+                                          "wall_elapsed_s":  3.989425300009316,
+                                          "ram_total_bytes":  16334508032,
+                                          "ram_available_bytes":  3600175104,
+                                          "ram_used_bytes":  12734332928,
+                                          "gpu_name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                                          "vram_total_mib":  8151,
+                                          "vram_used_mib":  3205,
+                                          "vram_free_mib":  4695
+                                      },
+                                      {
+                                          "stage":  "throttle",
+                                          "wall_elapsed_s":  4.100912000023527,
+                                          "ram_total_bytes":  16334508032,
+                                          "ram_available_bytes":  3594383360,
+                                          "ram_used_bytes":  12740124672,
+                                          "gpu_name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                                          "vram_total_mib":  8151,
+                                          "vram_used_mib":  3205,
+                                          "vram_free_mib":  4695
+                                      },
+                                      {
+                                          "stage":  "brake",
+                                          "wall_elapsed_s":  4.195453000022098,
+                                          "ram_total_bytes":  16334508032,
+                                          "ram_available_bytes":  3599138816,
+                                          "ram_used_bytes":  12735369216,
+                                          "gpu_name":  "NVIDIA GeForce RTX 5060 Laptop GPU",
+                                          "vram_total_mib":  8151,
+                                          "vram_used_mib":  3205,
+                                          "vram_free_mib":  4695
+                                      }
+                                  ],
+                      "peak_sampled_ram_used_bytes":  12741521408,
+                      "peak_sampled_vram_used_mib":  3205
+                  },
+    "environment":  {
+                        "working_directory":  "D:\\Projects\\smart-vehicle-perception-control",
+                        "conda_environment":  "smart_vehicle",
+                        "python_version":  "3.11.18",
+                        "python_bits":  64,
+                        "simulator_executable":  "C:\\Simulators\\CARLA_0.9.16\\CarlaUE4.exe",
+                        "simulator_executable_exists":  true,
+                        "packages":  {
+                                         "carla":  "0.9.16",
+                                         "numpy":  "1.26.4",
+                                         "opencv-python":  "4.11.0.86",
+                                         "scipy":  "1.17.1",
+                                         "pandas":  "3.0.6",
+                                         "matplotlib":  "3.11.2",
+                                         "PyYAML":  "6.0.4",
+                                         "pytest":  "9.2.0"
+                                     }
+                    },
+    "connection":  {
+                       "host":  "localhost",
+                       "port":  2000,
+                       "client_version":  "0.9.16",
+                       "server_version":  "0.9.16",
+                       "initial_map":  "Carla/Maps/Town01"
+                   },
+    "vehicle":  {
+                    "spawn_attempts":  1,
+                    "actor_id":  198,
+                    "blueprint":  "vehicle.audi.tt",
+                    "actor_cleanup_verified":  true,
+                    "destroy_returned":  true,
+                    "cleanup_frame":  83074
+                },
+    "world":  {
+                  "original_map":  "Carla/Maps/Town01",
+                  "original_settings":  {
+                                            "synchronous_mode":  false,
+                                            "fixed_delta_seconds":  null,
+                                            "no_rendering_mode":  false,
+                                            "substepping":  true,
+                                            "max_substep_delta_time":  0.01,
+                                            "max_substeps":  10,
+                                            "max_culling_distance":  0.0,
+                                            "deterministic_ragdolls":  true,
+                                            "tile_stream_distance":  3000.0,
+                                            "actor_active_distance":  2000.0,
+                                            "spectator_as_ego":  true
+                                        },
+                  "target_map_available":  true,
+                  "loaded_map":  "Carla/Maps/Town01",
+                  "active_settings":  {
+                                          "synchronous_mode":  true,
+                                          "fixed_delta_seconds":  0.1,
+                                          "no_rendering_mode":  false,
+                                          "substepping":  true,
+                                          "max_substep_delta_time":  0.01,
+                                          "max_substeps":  10,
+                                          "max_culling_distance":  0.0,
+                                          "deterministic_ragdolls":  true,
+                                          "tile_stream_distance":  3000.0,
+                                          "actor_active_distance":  2000.0,
+                                          "spectator_as_ego":  true
+                                      },
+                  "restored_settings":  {
+                                            "synchronous_mode":  false,
+                                            "fixed_delta_seconds":  null,
+                                            "no_rendering_mode":  false,
+                                            "substepping":  true,
+                                            "max_substep_delta_time":  0.01,
+                                            "max_substeps":  10,
+                                            "max_culling_distance":  0.0,
+                                            "deterministic_ragdolls":  true,
+                                            "tile_stream_distance":  3000.0,
+                                            "actor_active_distance":  2000.0,
+                                            "spectator_as_ego":  true
+                                        },
+                  "settings_restored":  true
+              },
+    "performance":  {
+                        "frame_window_wall_s":  0.22579389999737032,
+                        "simulated_elapsed_s":  6.500000096857548,
+                        "real_time_factor":  28.78731487844999
+                    },
+    "measurements":  {
+                         "frames":  66,
+                         "first_frame":  83008,
+                         "last_frame":  83073,
+                         "first_timestamp_s":  81.2643999196589,
+                         "last_timestamp_s":  87.76440001651645,
+                         "max_timestep_error_s":  1.4901161138336505E-09,
+                         "horizontal_displacement_m":  2.939828708416974,
+                         "settled_speed_mps":  0.0054582594894990654,
+                         "prebrake_speed_mps":  1.166135059436703,
+                         "final_speed_mps":  0.0,
+                         "speed_gain_mps":  1.160676799947204,
+                         "speed_drop_mps":  1.166135059436703
+                     },
+    "checks":  {
+                   "frames":  true,
+                   "timestep":  true,
+                   "movement":  true,
+                   "braking":  true
+               },
+    "total_wall_s":  4.202133700018749,
+    "engineering_validation":  {
+                                   "acceptance":  {
+                                                      "environment":  "PASS",
+                                                      "rpc":  "PASS",
+                                                      "town01_load":  "PASS",
+                                                      "fixed_step":  "PASS",
+                                                      "ego_lifecycle":  "PASS",
+                                                      "movement":  "PASS",
+                                                      "braking":  "PASS",
+                                                      "telemetry":  "PASS",
+                                                      "restoration":  "PASS",
+                                                      "resources":  "PASS",
+                                                      "unit_tests":  "PASS"
+                                                  },
+                                   "ready_for_approval":  true,
+                                   "dependency_consistency":  "No broken requirements found.",
+                                   "unit_tests":  {
+                                                      "passed":  32,
+                                                      "failed":  0,
+                                                      "errors":  0,
+                                                      "skipped":  0
+                                                  },
+                                   "first_unit_attempt":  {
+                                                              "passed":  28,
+                                                              "errors":  4,
+                                                              "reason":  "pytest could not create a lock in the default Windows temporary directory"
+                                                          },
+                                   "first_integration_attempt":  {
+                                                                     "status":  "FAIL",
+                                                                     "initial_map":  "Carla/Maps/Town10HD_Opt",
+                                                                     "loaded_map":  "Carla/Maps/Town01",
+                                                                     "recorded_frames":  66,
+                                                                     "actor_id":  197,
+                                                                     "destroy_returned":  true,
+                                                                     "immediate_lookup_verified":  false,
+                                                                     "settings_restored":  true,
+                                                                     "baseline":  {
+                                                                                      "vram_free_mib":  781,
+                                                                                      "vram_used_mib":  7119,
+                                                                                      "ram_used_bytes":  12010942464,
+                                                                                      "ram_available_bytes":  4323565568
+                                                                                  },
+                                                                     "after_map_load":  {
+                                                                                            "vram_free_mib":  4272,
+                                                                                            "vram_used_mib":  3628,
+                                                                                            "ram_used_bytes":  12753702912,
+                                                                                            "ram_available_bytes":  3580805120
+                                                                                        },
+                                                                     "peak_sampled_ram_used_bytes":  12770402304,
+                                                                     "peak_sampled_vram_used_mib":  7119
+                                                                 },
+                                   "independent_readback":  {
+                                                                "map":  "Carla/Maps/Town01",
+                                                                "synchronous_mode":  false,
+                                                                "fixed_delta_seconds":  null,
+                                                                "absent_actor_ids":  [
+                                                                                         197,
+                                                                                         198
+                                                                                     ]
+                                                            },
+                                   "artifact_checks":  {
+                                                           "launcher_syntax":  "PASS",
+                                                           "csv_rows_and_timing":  "PASS",
+                                                           "csv_speed_conversion":  "PASS"
+                                                       }
+                               }
+}

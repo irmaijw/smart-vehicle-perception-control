@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+warmup_frames: 8
+evaluated_frames: 100
+pipeline_frames: 6
+buffer_frames: 24
+timeout_seconds: 0.75
+timestamp_tolerance_seconds: 0.0001
+max_recording_mib: 500
+sensors:
+  rgb:
+    blueprint: sensor.camera.rgb
+    attributes: {image_size_x: 640, image_size_y: 480, fov: 90, sensor_tick: 0.1}
+    transform: {x: 1.5, y: 0.0, z: 1.6, pitch: 0, yaw: 0, roll: 0}
+  lidar:
+    blueprint: sensor.lidar.ray_cast
+    attributes: {channels: 32, range: 50, points_per_second: 32000, rotation_frequency: 10, sensor_tick: 0.1}
+    transform: {x: 0.0, y: 0.0, z: 2.0, pitch: 0, yaw: 0, roll: 0}
+  gnss:
+    blueprint: sensor.other.gnss
+    attributes: {sensor_tick: 0.1}
+    transform: {x: 0.0, y: 0.0, z: 1.8, pitch: 0, yaw: 0, roll: 0}
+  imu:
+    blueprint: sensor.other.imu
+    attributes: {sensor_tick: 0.1}
+    transform: {x: 0.0, y: 0.0, z: 0.0, pitch: 0, yaw: 0, roll: 0}
+  collision:
+    blueprint: sensor.other.collision
+    attributes: {}
+    transform: {x: 0.0, y: 0.0, z: 0.0, pitch: 0, yaw: 0, roll: 0}

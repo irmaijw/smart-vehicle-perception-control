@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+cruise_mps: 5.0
+kp: 0.42
+ki: 0.16
+integral_limit: 3.0
+accel_limit: 1.4
+comfort_brake: 2.0
+emergency_brake: 5.0
+standstill_gap: 3.0
+headway_s: 1.5
+reaction_s: 0.25
+max_age_s: 0.21
+failure_timeout_s: 0.2
+corridor_half_width: 1.55
+lookahead_m: 7.0
+wheelbase_m: 2.47
+steering_angle_rad: 0.55
+steering_rate: 1.2

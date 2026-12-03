@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 irmaijw
+# SPDX-License-Identifier: AGPL-3.0-only
+minimum_points: 3
+depth_gap_m: 0.85
+minimum_depth_m: 0.1
+inset_fraction: 0.08
+maximum_spread_m: 1.4
+minimum_uncertainty_m: 0.25
+timestamp_tolerance_s: 0.0001
