@@ -1,0 +1,16 @@
+Requirement,Category,Status,Evidence,Remaining gate
+Historical synchronized capture and replay,Historical CARLA,VALIDATED RECORDED CONFIGURATION,Phase 2 recorded and replayed 100/100 complete packets,Reproduce live on the release candidate before making a new live claim
+Calibration and fixed-inset fusion,Historical CARLA and archived replay,VALIDATED RECORDED CONFIGURATION,Nominal calibration hash unchanged and Phase 5B distance velocity and tracking reproduced exactly,Integrated current live perception
+Historical cruise following steering and AEB,Historical CARLA,VALIDATED SPECIFIC FIXTURES,Phase 6B and Phase 7 archive,Current candidate and cross-site applicability
+Cruise steady-state error and overshoot,Offline controller,VALIDATED OFFLINE,Development 1.81% and holdout 2.54% overshoot; both steady-state errors below 2 km/h,Physical or live CARLA validation
+Stale corridor handling and interruption,Offline controller,VALIDATED OFFLINE,Unsafe stale-range commands 39 to 0 and 40 to 0; interruption fixtures brake and recover,Live sensor interruption with integrated perception
+Throttle-brake arbitration,Offline controller,VALIDATED OFFLINE,Conflicting 0.40/0.60 maps to 0.00/0.60 at command boundary,Live actuator response remains unmeasured for candidate
+ACC headway,Partial,VALIDATED SIMPLIFIED FIXTURES,Minimum gap 6.87 m development and 7.47 m holdout for following cases,Live dynamic targets and lane-geometry coverage
+AEB close stationary obstacle,Partial,VALIDATED SIMPLIFIED FIXTURE,Command at 0.10 s; full brake at 0.20 s; 1.40 m minimum gap,Integrated stopping-lead and cross-site AEB
+AEB activation requirements,Failed acceptance,FAIL,Two development and two holdout fixtures failed activation despite stopping without collision,Demonstrate required activation in scored qualified fixtures
+Live exact-frame RGB/LiDAR,Outstanding live validation,UNRESOLVED,Every-frame 0/100 and scheduled 0/30; both streams valid in every scheduled bin,Reproducible exact frame pairing with original synchronization requirements
+Fixed 0.1-second world step in asynchronous alternative,Failed acceptance,UNMET,Episode readback variable delta; scheduled probe used variable timestep,Qualify fixed-step mode or obtain explicit acceptance revision
+Original 99/100 consecutive-world-frame gate,Outstanding live validation,UNMET,Every-frame run 0/100; scheduled-emission arm did not evaluate this gate,At least 99 valid exact pairs from 100 consecutive expected world frames
+Full autonomous driving acceptance,Failed acceptance,UNMET,Phase 7D retained failure; Phase 10C.2 only validates offline longitudinal behavior,Integrated detection lane following and containment; stopping lead and valid cut-in; complete acceptance run
+100 ms source-to-command P95,Failed acceptance,UNMET,Retained live Phase 7C P95 120.5-132.0 ms; offline model provides no source-to-command measurement,Instrumented integrated candidate live run
+Landmark live demonstration,Outstanding live validation,OUTSTANDING FOR CANDIDATE,Historical demonstrations predate candidate,Qualified current live 120-second demonstration

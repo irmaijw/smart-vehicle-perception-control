@@ -36,3 +36,9 @@ flowchart LR
 | [Occupancy matrix](../results/phase_7d_occupancy_confusion_matrix.png) | Phase 7D holdout against scripted-actor references. Scripted-actor clear is not a full free-space label |
 
 Run the current suite using the [reproduction guide](reproduction_guide.md). A synthetic calibration result, an offline holdout and a live control trial each answer different questions. Keep their evidence separate when presenting results.
+
+## v1.1.0 offline validation
+
+The curated release tree passed 161 tests. Phase 10D reproduced all 30 baseline/candidate scenario results and both actuator probes. The offline harness keeps scoring truth outside controller inputs. Four required AEB activations remain failed. The historical Phase 5B recorded holdout reproduced 99.39% matched distance coverage, 0.167 m distance MAE and 0.040 m/s post-initialization relative longitudinal velocity MAE. Exact private-corpus replay needs the original recordings and manifest.
+
+[Scenario CSV](../results/phase_10c2_scenario_validation.csv) · [JSON](../reports/phase_10c2_offline_control_validation.json) · [Speed tracking](../results/phase_10c2_speed_tracking.png) · [Following gap](../results/phase_10c2_acc_following.png) · [Braking response](../results/phase_10c2_aeb_response.png) · [Sensor interruption](../results/phase_10c2_sensor_interruption.png) · [Final validation](../reports/phase_10d_final_validation.md)

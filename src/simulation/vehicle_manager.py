@@ -27,7 +27,8 @@ class Actuators:
 
     def apply(self, vehicle: carla.Vehicle) -> None:
         """Submit a manual command for the next tick."""
-        vehicle.apply_control(carla.VehicleControl(throttle=self.throttle, brake=self.brake, steer=self.steering))
+        throttle = 0. if self.brake > 0 else self.throttle
+        vehicle.apply_control(carla.VehicleControl(throttle=throttle, brake=self.brake, steer=self.steering))
 
 
 def motion(snapshot: carla.ActorSnapshot) -> tuple[carla.Location, float]:

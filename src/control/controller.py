@@ -180,12 +180,18 @@ class Controller:
                     self.emergency_until = time + .5
             if time < self.emergency_until:
                 state, reason, accel = State.EMERGENCY, 'obstacle_braking_envelope', -cfg.emergency_brake
-            elif data.unresolved_corridor_detection:
+            elif data.unresolved_corridor_detection or any(
+                    row.fresh_measurement and 0 < row.x < 35.
+                    and abs(row.y - corridor(row.x)) <= cfg.corridor_half_width
+                    and isfinite(row.measured_at) and not 0 <= time - row.measured_at <= cfg.max_age_s
+                    for row in data.obstacles):
                 state, reason, accel = State.CAUTION, 'corridor_object_without_fresh_range', -1.2
             else:
                 state, reason = (State.FOLLOWING, 'relevant_obstacle') if lead else (State.CRUISE, 'healthy_observation')
                 target = (clip(speed-closing + .55*(gap-desired), 0., cfg.cruise_mps) if lead else cfg.cruise_mps)
                 if state != self.state:
+                    self.pi.integral = 0.
+                if state == State.CRUISE and speed >= target and self.pi.integral > 0:
                     self.pi.integral = 0.
                 accel = self.pi.update(target-speed, dt)
         if state not in (State.FOLLOWING, State.CRUISE):
