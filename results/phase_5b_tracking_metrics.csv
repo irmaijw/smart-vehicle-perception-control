@@ -1,0 +1,3 @@
+calibration_id,subset,eligible,covered,coverage,identity_switches,fragmentation,mean_initialization_s,position_rmse_m
+nominal,nominal,166,151,0.9096385542168675,1,4,0.22000000327825547,0.1620073743793737
+nominal,stress,128,112,0.875,0,3,0.20000000298023224,0.12062551622041881

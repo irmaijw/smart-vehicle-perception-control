@@ -1,0 +1,188 @@
+{
+  "historical_gate": "NOT EVALUATED: scheduled sensors may skip world frames",
+  "fixed_0_1_step": "UNMET",
+  "opportunities_expected": 30,
+  "scheduled_result": {
+    "expected": 30,
+    "covered": 0,
+    "missing": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "extra_pairs": 0
+  },
+  "scheduled_pass": false,
+  "counters": {
+    "world_callbacks": 1036,
+    "rgb_decoded": 42,
+    "rgb_valid": 42,
+    "lidar_decoded": 39,
+    "lidar_valid": 39,
+    "expired_frames": 60
+  },
+  "peak_sensor_queue": 2,
+  "peak_pending_frame_slots": 6,
+  "last_world": {
+    "frame": 1307,
+    "timestamp": 9.75730413198471,
+    "delta": 0.003660101443529129
+  },
+  "world_step_s": {
+    "min": 0.0028400011360645294,
+    "p50": 0.003890950232744217,
+    "p95": 0.005594898946583271,
+    "p99": 0.008678101748228079,
+    "max": 0.04014110192656517
+  },
+  "last_valid": {
+    "rgb": [
+      1297,
+      9.71559002995491
+    ],
+    "lidar": [
+      1305,
+      9.750005830079317
+    ]
+  },
+  "emission_interval_s": {
+    "rgb": {
+      "min": 0.09704279899597168,
+      "p50": 0.09984789788722992,
+      "p95": 0.10236069932579994,
+      "p99": 0.10358396098017693,
+      "max": 0.10379840061068535
+    },
+    "lidar": {
+      "min": 0.09724530205130577,
+      "p50": 0.099940350279212,
+      "p95": 0.10295652337372303,
+      "p99": 0.10345436442643405,
+      "max": 0.10368210077285767
+    }
+  },
+  "score_start_s": 6.45541972965002,
+  "score_end_s": 9.455419729650021,
+  "missing_valid_deliveries": {
+    "rgb": [],
+    "lidar": []
+  },
+  "host_age_s": null,
+  "provenance": "Selected fields from the final scheduled asynchronous worker and launcher reports. Raw logs and machine paths are private.",
+  "stages": {
+    "A_world": {
+      "status": "PASS",
+      "world_before_frame": 271,
+      "world_after": {
+        "frame": 275,
+        "timestamp": 5.463169328868389,
+        "delta": 0.0037910975515842438
+      },
+      "rpc_server_version": "0.9.16",
+      "counters_after": {
+        "world_callbacks": 4
+      }
+    },
+    "B_rgb": {
+      "status": "PASS",
+      "world_before_frame": 275,
+      "post_attach_frame": 282,
+      "world_after": {
+        "frame": 349,
+        "timestamp": 5.833370130509138,
+        "delta": 0.0036613009870052338
+      },
+      "rpc_server_version": "0.9.16",
+      "counters_after": {
+        "world_callbacks": 78,
+        "rgb_decoded": 3,
+        "rgb_valid": 3
+      }
+    },
+    "C_lidar_attachment": {
+      "status": "PASS",
+      "world_before_frame": 349,
+      "post_attach_frame": 352,
+      "world_after": {
+        "frame": 354,
+        "timestamp": 5.857149932533503,
+        "delta": 0.004389703273773193
+      },
+      "rpc_server_version": "0.9.16",
+      "counters_after": {
+        "world_callbacks": 83,
+        "rgb_decoded": 3,
+        "rgb_valid": 3
+      }
+    },
+    "D_dual_delivery": {
+      "status": "PASS",
+      "world_before_frame": 354,
+      "world_after": {
+        "frame": 417,
+        "timestamp": 6.155419729650021,
+        "delta": 0.004151098430156708
+      },
+      "rpc_server_version": "0.9.16",
+      "counters_after": {
+        "world_callbacks": 146,
+        "rgb_decoded": 6,
+        "rgb_valid": 6,
+        "lidar_decoded": 3,
+        "lidar_valid": 3
+      }
+    },
+    "E_scheduled_pairing": {
+      "status": "FAIL",
+      "world_before_frame": 417,
+      "world_after": {
+        "frame": 1307,
+        "timestamp": 9.75730413198471,
+        "delta": 0.003660101443529129
+      },
+      "rpc_server_version": "0.9.16",
+      "counters_after": {
+        "world_callbacks": 1036,
+        "rgb_decoded": 42,
+        "rgb_valid": 42,
+        "lidar_decoded": 39,
+        "lidar_valid": 39,
+        "expired_frames": 60
+      }
+    },
+    "F_cleanup": {
+      "status": "PASS"
+    }
+  },
+  "cleanup_verified": true,
+  "settings_restored": true,
+  "shutdown": "GRACEFUL",
+  "port_clear": true
+}

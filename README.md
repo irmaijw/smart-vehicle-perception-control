@@ -1,4 +1,4 @@
-# Smart Vehicle Perception, Sensor Fusion & Control System
+﻿# Smart Vehicle Perception, Sensor Fusion & Control System
 
 智慧車輛環境感知、感測器融合與控制系統
 
@@ -28,33 +28,36 @@ flowchart LR
 - **Perception and tracking** use GPU YOLO11n and a fixed camera–LiDAR calibration. Association needs at least three valid foreground returns. Tracks report measurement age and distinguish fresh from predicted-only state.
 - **Control and fault handling** use a PI speed loop, adaptive cruise control (ACC), automatic emergency braking (AEB) and map-assisted waypoint pursuit. Missing or unresolved corridor evidence can trigger CAUTION, degraded response or safe stop. The experimental occupancy estimator has no control authority.
 
-## Historical CARLA and recorded evidence
+## Engineering Results: Successes, Failures & Lessons Learned
 
-| Protocol | Result |
-| --- | --- |
-| Phase 2 live acquisition | 100/100 evaluated synchronized bundles |
-| Phase 3 controlled synthetic extrinsic recovery | 18 trials. Worst clean held-out reprojection RMSE 0.321 px for the 1 px Gaussian-noise condition |
-| Phase 4 controlled Town01 nominal YOLO evaluation | Micro F1 0.843 at confidence 0.25 and IoU ≥0.50 |
-| Phase 5B recorded nominal holdout replay | 163/164 valid matched ranges (99.39%). Distance MAE 0.167 m. Post-initialization longitudinal relative velocity MAE 0.040 m/s on 111 samples |
-| Phase 7B live dashboard, seed 42 | 180.5 m over 120 simulated seconds, zero recorded collisions, 44.4% moving time and a 24.0 s longest stop |
-| Phase 7D retained seed-47 following evidence | 77/116 valid matched ranges (66.4%), below 90% |
-| Phase 7D bounded occupancy holdout | 94/173 occupied frames flagged; 79 UNKNOWN; no OBSERVED_CLEAR outputs |
-| Phase 7D retained Phase 7C latency | P95 source-to-command 120.5–132.0 ms, above 100 ms |
+These gates belong to separate experiments. Historical live CARLA, recorded replay and simplified offline control have different evidence boundaries. See the [engineering journey](docs/engineering_journey.md), [successes and failures](docs/successes_and_failures.md), and [evidence index](docs/engineering_evidence_index.md).
 
-These are separate experiments with different denominators and configurations. The [validation index and visual gallery](docs/testing_and_validation.md) trace each result to its source.
+| Engineering component | Acceptance criterion | Measured result | Status | Interpretation and evidence |
+|---|---|---|---|---|
+| Historical synchronous acquisition | ≥99% complete nominal bundles with exact IDs and timestamp tolerance | 100/100 captured and replayed; 0.0 s maximum measured timestamp error | PASS | Five-sensor lifecycle, bounded buffers and cleanup in the historical Town01 fixture. [Phase 2](reports/phase_2_validation.md) |
+| Camera intrinsics | Validate the 640 × 480, 90° pinhole matrix | Nominal focal lengths 320 px and principal point (320, 240) | PASS | Configured simulator intrinsics. [Calibration](docs/sensor_calibration.md) |
+| Camera/LiDAR extrinsics | Synthetic clean held-out RMSE ≤2 px under nominal noise and outliers | 18/18 recoveries; worst 0.321 px with 1 px noise and 0.360 px with 20% outliers | PASS | Synthetic PnP and independent mount/world checks. [Phase 3](reports/phase_3_validation.md) |
+| LiDAR-to-camera projection | Independent pixel agreement within 0.1 px and 100 recorded frames | NumPy vs. OpenCV max difference 1.71 × 10⁻¹³ px; 100 frames projected | PASS | Explicit handedness and transform direction. [Projection data](results/phase_3_projection_metrics.csv) |
+| YOLO11n | Nominal micro F1 ≥0.75 at IoU ≥0.50 | **0.843** at confidence 0.25 | PASS | Separate stress groups included side entry F1 0.303. [Detection report](reports/phase_4_validation.md) |
+| Initial distance coverage | ≥90% valid among matched detections | 52/178 (29.21%) matched; 52/264 (19.70%) end-to-end | FAIL | Too few exclusive in-box returns was the largest LiDAR-side loss. [Failure breakdown](results/phase_5b_failure_breakdown.csv) |
+| Phase 5B fusion | Holdout valid/matched ≥90% | **163/164 (99.39%)** matched; **163/166 (98.19%)** end-to-end | PASS | Increase from 32,000 to 100,000 points/s with unchanged three-return minimum. [Density study](reports/phase_5b_validation.md) |
+| Distance estimation | Holdout distance MAE ≤1.5 m | **0.167 m** on valid nominal ranges | PASS | Conditional error and coverage use different denominators. [Distance metrics](results/phase_5b_distance_metrics.csv) |
+| Kalman tracking | Persistent tracks, fresh measurement updates and bounded gap handling | 151/166 fresh coverage (90.96%), one ID switch and four fragments | PASS | Recorded holdout and interruption checks. [Tracking data](results/phase_5b_tracking_metrics.csv) |
+| Relative velocity | Post-initialization longitudinal MAE ≤1.5 m/s | **0.040 m/s**, 111 comparable samples | PASS | Recorded nominal holdout. [Velocity data](results/phase_5b_velocity_metrics.csv) |
+| ACC and lane containment | Stable following and qualified full-route footprint/cut-in tests | Offline slower-lead minimum gaps 6.87 / 7.47 m; full-route and cut-in validation open | PARTIAL | Direction compatibility and clipped geometry limited the lane claim; sidewalk starts invalidated cut-ins. [Acceptance analysis](reports/phase_7d_validation.md) |
+| AEB activation | Trigger full braking in declared hazard fixtures | Historical same-site activations; close offline fixture reached full brake; four other offline activation gates failed | PARTIAL | Collision-free stopping and activation are separate outcomes. [Live AEB](reports/phase_6b_validation.md) · [Offline results](reports/phase_10c2_offline_control_validation.md) |
+| Offline cruise PI | ≤2 km/h steady-state error and ≤10% overshoot | **13.29% → 1.81%** development; **13.54% → 2.54%** holdout | PASS | Releasing positive integral at target reduced modeled overshoot. [Speed plot](results/phase_10c2_speed_tracking.png) |
+| Stale measurement safety | Zero unsafe commands on stale-range inputs in scored fixtures | **79 → 0** across development and holdout | PASS | Still treats unresolved range conservatively. [Scenarios](results/phase_10c2_scenario_validation.csv) |
+| Brake-priority arbitration | Zero simultaneous throttle and brake at the command boundary | Conflicting **0.40 / 0.60 → 0.00 / 0.60** | PASS | Actual application boundary tested with a mocked actuator sink. [Reproduction](reports/phase_10d_final_validation.md) |
+| Deterministic longitudinal harness | Frozen fixtures, independent scoring and no collisions in the evaluated feasible scenarios | Passes **5/9 → 7/9** development and **2/6 → 4/6** holdout; zero modeled collisions in either arm | PASS | Harness and scoped improvements passed verification. Four activation failures remained in the scenario totals. [Model and outcomes](reports/phase_10c2_offline_control_validation.md) |
+| Current sync RGB recovery | Reproduce original consecutive synchronized acquisitions | Recurrent synchronous tick stalls, including a corrected 120 s attempt | BLOCKED | Metadata-only, resolution, postprocessing and clean installation attempts did not restore it. [Recovery evidence](docs/successes_and_failures.md#bounded-carla-recovery) |
+| Alternative CARLA startup | Local 0.9.15 process reaches world RPC | Windows Code Integrity blocked `ChronoEngine.dll` before RPC | BLOCKED | Windows security settings remained in force. [Blocker report](reports/phase_10c1_carla015_startup_failure.md) |
+| Scheduled asynchronous pairing | Exact pairs in all 30 independently scheduled bins | 42 RGB, 39 LiDAR, both valid in all bins; **0/30** exact pairs and 60 expired entries | FAIL | World advanced; cleanup and settings restoration passed. Pairing mechanism remains unresolved. [Telemetry](results/phase_10c1_scheduled_availability_summary.json) |
+| Real-time latency | Source-to-command P95 ≤100 ms | Historical retained live P95 **120.5–132.0 ms** | FAIL | Component timings do not include all live scheduling and actuation. [Traceability](results/phase_10d_requirements_traceability.csv) |
+| Full integrated autonomy | All required perception, scenario, containment and safety gates | Sustained CAUTION, unresolved synchronization and incomplete scenario validation | FAIL | The offline model does not establish integrated CARLA or real-vehicle behavior. [Phase 7D](reports/phase_7d_validation.md) |
+| Regression and reproduction | Passing suite on each stated tree and exact deterministic replay | **161** release-tree and **240** development tests; **30/30** scenario rows and two actuator probes reproduced exactly | PASS | Phase 5B exact re-evaluation also passed with private recordings. [Publication verification](reports/phase_10e_publication.md) |
 
-## v1.1.0 offline control results
-
-The deterministic longitudinal harness drives the production controller with synthetic timestamped observations and scores outcomes independently against model truth. It models bounded motion, actuator delay and sensor loss. Its results are scoped to the one-dimensional offline model.
-
-| Metric | v1.0.0 baseline | v1.1.0 candidate |
-| --- | --- | --- |
-| Development / held-out passes | 5/9 / 2/6 | 7/9 / 4/6 |
-| Cruise overshoot, development / holdout | 13.29% / 13.54% | 1.81% / 2.54% |
-| Unsafe stale-range commands, development / holdout | 39 / 40 | 0 / 0 |
-| Applied throttle / brake for conflicting request | 0.40 / 0.60 | 0.00 / 0.60 |
-
-[Speed tracking](results/phase_10c2_speed_tracking.png) · [ACC following](results/phase_10c2_acc_following.png) · [AEB response](results/phase_10c2_aeb_response.png) · [Sensor interruption](results/phase_10c2_sensor_interruption.png) · [Validation report](reports/phase_10d_final_validation.md)
+[Speed tracking](results/phase_10c2_speed_tracking.png) · [ACC gap](results/phase_10c2_acc_following.png) · [Offline AEB](results/phase_10c2_aeb_response.png) · [Sensor interruption](results/phase_10c2_sensor_interruption.png) · [Lessons learned](docs/lessons_learned.md)
 
 ## Reproduce on Windows
 
@@ -94,6 +97,7 @@ CAUTION can stop the ego for an extended period when range is unavailable. The P
 | `docs/` | Architecture, calibration, perception, control, reproducibility and portfolio materials |
 | `reports/`, `results/` | Summary reports, telemetry and actual images and plots |
 
-Read [architecture](docs/system_architecture.md), [calibration](docs/sensor_calibration.md), [perception and fusion](docs/perception_and_fusion.md), or [control](docs/vehicle_control.md). See the [interview guide](docs/interview_guide.md) and [bilingual CV entries](docs/resume_entries.md).
+Read [architecture](docs/system_architecture.md), [calibration](docs/sensor_calibration.md), [perception and fusion](docs/perception_and_fusion.md), or [control](docs/vehicle_control.md). See [reproduction and backup boundaries](docs/reproduction_and_backup.md), [future research](docs/future_work.md), the [interview guide](docs/interview_guide.md) and [bilingual CV entries](docs/resume_entries.md).
 
 CARLA, Unreal Engine, Ultralytics YOLO and PyTorch are third-party dependencies. Download simulator and model assets from their maintainers. Raw recordings live outside the source tree. Copyright © 2026 irmaijw. Original project code is licensed under [GNU AGPL-3.0](LICENSE). See [third-party notices](THIRD_PARTY_NOTICES.md) for model provenance and separate terms. Fresh installation and a new live showcase were not performed during release preparation. The public repository destination is [smart-vehicle-perception-control](https://github.com/irmaijw/smart-vehicle-perception-control).
+
